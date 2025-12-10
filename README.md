@@ -12,3 +12,4 @@ OPTION 2:
 - download the repo (the .gba file is not necessary)
 - enter the folder of the repo
 - run 'make'
+- use the newly created .gba file
