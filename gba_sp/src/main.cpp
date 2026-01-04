@@ -23,12 +23,12 @@
 #include "bn_sound_actions.h"
 #include "bn_music_items.h"
 
-//vedi se e perchè usare namespace
+
 namespace
 {
- void button_activation(bn::keypad::key_type key, bn::sprite_ptr& sprite) //controlla sprite_ptr&
+ void button_activation(bn::keypad::key_type key, bn::sprite_ptr& sprite)
  {
-  bn::sprite_palette_ptr sprite_palette= sprite.palette(); //controlla
+  bn::sprite_palette_ptr sprite_palette= sprite.palette();
   if (bn::keypad::pressed(key))
   {  
      sprite_palette.set_fade(bn::colors::blue, 0.5);
@@ -43,7 +43,7 @@ namespace
   }
   else
   {
-    sprite_palette.set_fade_intensity(0); //condizione normale? Quando non succede nulla?
+    sprite_palette.set_fade_intensity(0); 
   }
 
 }
@@ -65,11 +65,8 @@ int main()
    bn::sprite_ptr start_sprite = bn::sprite_items::start_select_button.create_sprite(8,64);
    bn::sprite_ptr select_sprite = bn::sprite_items::select_button.create_sprite(-8,64);
    bn::sprite_ptr r_sprite = bn::sprite_items::r_button.create_sprite(60,-28);
-/*
-    bn::sprite_rotation_manager::set (bn::fixed(90),  left_sprite);
-    bn::sprite_rotation_manager::set (bn::fixed(180), down_sprite);
-    bn::sprite_rotation_manager::set (bn::fixed(270), right_sprite);   
-*/
+
+ 
     bn::music_items::background.play(0.5); 
  
 
@@ -88,7 +85,7 @@ int main()
 
      if (bn::keypad::r_held() && bn::keypad::start_held() && bn::keypad::select_held())     
       {
-         //bn::srite_ptr on = bn::sprite_items::turn_on.create_sprite(x,y);
+        
          background = bn::regular_bg_items::gba_sp.create_bg(0,35);
          bn::sprite_visible_manager::set(false, select_sprite);
          bn::sprite_visible_manager::set(false, start_sprite);
